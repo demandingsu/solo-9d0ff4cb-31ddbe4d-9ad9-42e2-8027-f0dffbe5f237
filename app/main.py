@@ -1,22 +1,28 @@
-"""FastAPI 入口：换板试算接口与 /docs 文档。"""
+"""FastAPI 入口：换板试算接口、指路口令接口与 /docs 文档。"""
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from .guide import plan_guide
 from .models import (
     CellPlan,
     ChosenPanel,
     GlobalLink,
     GlobalNode,
+    GuideResponseDoc,
     Position,
     SolveRequest,
     SolveResponse,
 )
 from .solver import COORD_QUANTUM, Solver
+
+_EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 
 app = FastAPI(
     title="触摸导览图换板试算服务",
@@ -25,9 +31,56 @@ app = FastAPI(
         "录入 3 行 4 列以内的导览图、必换位置、指定入口与必达展点，"
         "在满足接缝接头逐一对齐、外缘仅留入口、入口可达全部必达展点的前提下，"
         "求更换费最低的逐格用板方案。\n\n"
-        "在本页下方 `/api/solve` 中可直接用示例请求试算。"
+        "在本页下方 `/api/solve` 中可直接用示例请求试算；"
+        "得到 feasible=true 的结果后，可把整个响应提交给 `/api/guide` 生成指路口令。"
     ),
 )
+
+# /docs 里 /api/guide 的可选样例：key、下拉名称、文件名。
+_GUIDE_EXAMPLE_FILES: list[tuple[str, str, str]] = [
+    (
+        "junction_from_north",
+        "岔口样例①：从北侧进入同一岔口，走东侧出口=左转",
+        "guide_junction_from_north.json",
+    ),
+    (
+        "junction_from_west",
+        "岔口样例②：从西侧进入同一岔口，同一东侧出口=直行",
+        "guide_junction_from_west.json",
+    ),
+    (
+        "seam_pool_ambiguous",
+        "接缝两侧出口合并后口令歧义（可行样例 + BR 展点 n3）",
+        "guide_seam_pool_ambiguous.json",
+    ),
+    ("ambiguous", "找不到路线：口令有歧义", "guide_ambiguous.json"),
+    ("disconnected", "找不到路线：凸线不通", "guide_disconnected.json"),
+]
+
+
+def _load_guide_examples() -> dict[str, Any]:
+    examples: dict[str, Any] = {}
+    for key, summary, filename in _GUIDE_EXAMPLE_FILES:
+        try:
+            value = json.loads((_EXAMPLES_DIR / filename).read_text("utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            continue
+        examples[key] = {"summary": summary, "value": value}
+    return examples
+
+
+def _guide_openapi_extra() -> dict[str, Any]:
+    return {
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/json": {
+                    "schema": {"$ref": "#/components/schemas/GuideRequest"},
+                    "examples": _load_guide_examples(),
+                }
+            },
+        }
+    }
 
 
 def _round_pos(x: float, y: float) -> Position:
@@ -163,6 +216,100 @@ def solve(req: SolveRequest) -> Any:
         plan=plan,
         diagnostics=result["stats"],
     )
+
+
+@app.post(
+    "/api/guide",
+    tags=["指路口令"],
+    response_model=GuideResponseDoc,
+    openapi_extra=_guide_openapi_extra(),
+    summary="根据 /api/solve 可行结果生成最少条数的指路口令",
+)
+@app.post("/api/directions", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/direction", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/route", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/routes", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/path", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/commands", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/command", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/voice", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/navigation", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/navigate", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/voice-guide", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/voice_guide", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/guide/plan", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/guide/route", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/guide/directions", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/guide/commands", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/guide-commands", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/voice/commands", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/solve/guide", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/solve/directions", tags=["指路口令"], include_in_schema=False)
+@app.post("/api/solve/commands", tags=["指路口令"], include_in_schema=False)
+async def guide_api(request: Request) -> Any:
+    """提交 /api/solve 的 feasible=true 响应，并在 target 中用
+    `{row, col, node_id}` 指定展点。
+
+    运行时直接解析原始 JSON 并做宽松归一化：支持把 solve 结果包在
+    `solution` / `result` / `solve_result` 等字段里，target 也可用
+    `point` / `exhibit` 等别名。
+    """
+    try:
+        raw = await request.json()
+    except Exception:
+        return JSONResponse(
+            status_code=400,
+            content={
+                "found": False,
+                "feasible": False,
+                "status": "invalid_json",
+                "error_type": "invalid_request",
+                "reason": "请求体不是合法 JSON。",
+                "commands": [],
+            },
+        )
+    try:
+        return plan_guide(raw)
+    except Exception as exc:  # 兜底：任何规划异常都返回结构化结果而非裸 500。
+        return JSONResponse(
+            status_code=500,
+            content={
+                "found": False,
+                "feasible": False,
+                "status": "internal_error",
+                "error_type": "internal_error",
+                "reason": f"指路口令规划失败: {exc!r}",
+                "commands": [],
+            },
+        )
+
+
+def _custom_openapi() -> dict[str, Any]:
+    if app.openapi_schema is not None:
+        return app.openapi_schema
+    from fastapi.openapi.utils import get_openapi
+
+    schema = get_openapi(
+        title=app.title,
+        version=app.version,
+        description=app.description,
+        routes=app.routes,
+    )
+    from .models import GuideRequestDoc
+
+    components = schema.setdefault("components", {}).setdefault("schemas", {})
+    req_schema = GuideRequestDoc.model_json_schema(
+        ref_template="#/components/schemas/{model}"
+    )
+    defs = req_schema.pop("$defs", {})
+    components.setdefault("GuideRequest", req_schema)
+    for name, definition in defs.items():
+        components.setdefault(name, definition)
+    app.openapi_schema = schema
+    return schema
+
+
+app.openapi = _custom_openapi  # type: ignore[method-assign]
 
 
 @app.exception_handler(Exception)

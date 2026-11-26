@@ -1,0 +1,89 @@
+{
+  "feasible": true,
+  "total_cost": 1.0,
+  "reason": null,
+  "entrance": {
+    "x": 0.5,
+    "y": 0.0
+  },
+  "must_reach": [
+    {
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "reachable_points": [
+    {
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "unreachable_points": [],
+  "plan": [
+    {
+      "row": 0,
+      "col": 0,
+      "panel_id": "ISO",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "t",
+          "global_position": {
+            "x": 0.5,
+            "y": 0.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "p",
+          "global_position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "is_connector": false,
+          "is_point": true
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "q",
+          "global_position": {
+            "x": 0.2,
+            "y": 0.2
+          },
+          "is_connector": false,
+          "is_point": false
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "t",
+          "b_local_id": "p"
+        }
+      ],
+      "point_ids": [
+        "p"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "partial_combinations_visited": 1,
+    "complete_combinations_evaluated": 1,
+    "pruned_by_cost_bound": 0,
+    "pruned_by_seam_mismatch": 0,
+    "pruned_by_outer_edge": 0,
+    "pruned_by_missing_point": 0,
+    "pruned_by_unreachable": 0
+  },
+  "target": {
+    "row": 0,
+    "col": 0,
+    "node_id": "q"
+  }
+}

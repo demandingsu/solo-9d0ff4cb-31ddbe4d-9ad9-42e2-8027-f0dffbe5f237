@@ -5,5 +5,5 @@ __pycache__/
 venv/
 .git/
 tests/
-examples/
+scripts/
 README.md

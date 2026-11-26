@@ -1,0 +1,247 @@
+{
+  "feasible": true,
+  "total_cost": 350.0,
+  "reason": null,
+  "entrance": {
+    "x": 0.5,
+    "y": 0.0
+  },
+  "must_reach": [
+    {
+      "x": 0.5,
+      "y": 1.5
+    },
+    {
+      "x": 1.5,
+      "y": 1.5
+    }
+  ],
+  "reachable_points": [
+    {
+      "x": 0.5,
+      "y": 1.5
+    },
+    {
+      "x": 1.5,
+      "y": 1.5
+    }
+  ],
+  "unreachable_points": [],
+  "plan": [
+    {
+      "row": 0,
+      "col": 0,
+      "panel_id": "P-TL-STD",
+      "choice": "spare",
+      "price": 120.0,
+      "nodes": [
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "n1",
+          "global_position": {
+            "x": 0.5,
+            "y": 0.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "n2",
+          "global_position": {
+            "x": 0.5,
+            "y": 1.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "n3",
+          "global_position": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "is_connector": true,
+          "is_point": false
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "n1",
+          "b_local_id": "n2"
+        },
+        {
+          "a_local_id": "n2",
+          "b_local_id": "n3"
+        }
+      ],
+      "point_ids": []
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "panel_id": "P-TR",
+      "choice": "spare",
+      "price": 100.0,
+      "nodes": [
+        {
+          "cell_row": 0,
+          "cell_col": 1,
+          "local_id": "n1",
+          "global_position": {
+            "x": 1.0,
+            "y": 0.5
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 1,
+          "local_id": "n2",
+          "global_position": {
+            "x": 1.5,
+            "y": 1.0
+          },
+          "is_connector": true,
+          "is_point": false
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "n1",
+          "b_local_id": "n2"
+        }
+      ],
+      "point_ids": []
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "panel_id": "P-BL",
+      "choice": "old",
+      "price": 0.0,
+      "nodes": [
+        {
+          "cell_row": 1,
+          "cell_col": 0,
+          "local_id": "n1",
+          "global_position": {
+            "x": 0.5,
+            "y": 1.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 0,
+          "local_id": "n3",
+          "global_position": {
+            "x": 1.0,
+            "y": 1.5
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 0,
+          "local_id": "n4",
+          "global_position": {
+            "x": 0.5,
+            "y": 1.5
+          },
+          "is_connector": false,
+          "is_point": true
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "n1",
+          "b_local_id": "n3"
+        },
+        {
+          "a_local_id": "n1",
+          "b_local_id": "n4"
+        }
+      ],
+      "point_ids": [
+        "n4"
+      ]
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "panel_id": "P-BR",
+      "choice": "spare",
+      "price": 130.0,
+      "nodes": [
+        {
+          "cell_row": 1,
+          "cell_col": 1,
+          "local_id": "n1",
+          "global_position": {
+            "x": 1.0,
+            "y": 1.5
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 1,
+          "local_id": "n2",
+          "global_position": {
+            "x": 1.5,
+            "y": 1.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 1,
+          "local_id": "n3",
+          "global_position": {
+            "x": 1.5,
+            "y": 1.5
+          },
+          "is_connector": false,
+          "is_point": true
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "n1",
+          "b_local_id": "n2"
+        },
+        {
+          "a_local_id": "n1",
+          "b_local_id": "n3"
+        }
+      ],
+      "point_ids": [
+        "n3"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "partial_combinations_visited": 7,
+    "complete_combinations_evaluated": 2,
+    "pruned_by_cost_bound": 0,
+    "pruned_by_seam_mismatch": 0,
+    "pruned_by_outer_edge": 0,
+    "pruned_by_missing_point": 0,
+    "pruned_by_unreachable": 0
+  },
+  "target": {
+    "row": 1,
+    "col": 1,
+    "node_id": "n3"
+  }
+}

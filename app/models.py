@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -26,7 +26,12 @@ _EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 
 
 def _load_example(name: str) -> dict:
-    return json.loads((_EXAMPLES_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    path = _EXAMPLES_DIR / f"{name}.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        # 示例只用于 /docs 展示；缺失不应让整个服务无法导入启动。
+        return {"summary": name, "description": f"示例文件 {name}.json 缺失"}
 
 
 class Position(BaseModel):
@@ -277,3 +282,81 @@ class SolveResponse(BaseModel):
         default_factory=dict,
         description="求解过程统计：完整组合数、各类剪枝次数等",
     )
+
+
+# ---------------------------------------------------------------------------
+# 指路口令 /api/guide 的文档模型
+#
+# 运行时接口直接吃原始 JSON 并做宽松归一化（允许 solution/result 等包装、
+# target/point/exhibit 等别名），避免不同提交形状被 422 挡住；下面的模型主要
+# 用于 /docs 展示“直接平铺 /api/solve 成功响应 + target”这一标准形状。
+# ---------------------------------------------------------------------------
+
+
+class ExhibitTarget(BaseModel):
+    """按板格（row, col）与节点编号指定的展点。"""
+
+    model_config = {"extra": "allow"}
+
+    row: int = Field(..., ge=0, description="板格行号（从 0 起）")
+    col: int = Field(..., ge=0, description="板格列号（从 0 起）")
+    node_id: str = Field(..., min_length=1, description="节点编号（local_id）")
+
+
+class GuideRequestDoc(BaseModel):
+    """``POST /api/guide`` 的标准请求体：一份 ``/api/solve`` 成功响应 + target。"""
+
+    model_config = {"extra": "allow"}
+
+    feasible: Optional[bool] = Field(default=None, description="应为 true")
+    entrance: Optional[Position] = None
+    must_reach: list[Position] = Field(default_factory=list)
+    total_cost: Optional[float] = None
+    plan: list[CellPlan] = Field(
+        default_factory=list, description="/api/solve 返回的逐格用板方案"
+    )
+    target: ExhibitTarget = Field(..., description="要录制口令前往的展点")
+
+
+class GuideCommandDoc(BaseModel):
+    """一条口令及其所在岔口位置。"""
+
+    model_config = {"extra": "allow"}
+
+    index: int = Field(..., description="第几条口令（从 1 起）")
+    type: str = Field(..., description="left/straight/right/uturn")
+    command: str = Field(..., description="中文口令：左转/直行/右转/掉头")
+    location: Position = Field(..., description="岔口的图面全局坐标")
+    row: Optional[int] = None
+    col: Optional[int] = None
+    node_id: Optional[str] = None
+    node_refs: list[dict[str, Any]] = Field(default_factory=list)
+    signed_angle: Optional[float] = Field(
+        default=None, description="相对前进方向的有符号偏角（度），负=左、正=右"
+    )
+    deflection: Optional[float] = Field(default=None, description="无符号偏角（度）")
+    choices: list[dict[str, Any]] = Field(default_factory=list)
+    is_ambiguous: bool = False
+
+
+class GuideResponseDoc(BaseModel):
+    """指路口令结果（保留大量别名字段，运行时实际返回字段更全）。"""
+
+    model_config = {"extra": "allow"}
+
+    found: bool = Field(..., description="是否找到可被口令唯一指引的路线")
+    feasible: Optional[bool] = None
+    status: str = Field(..., description="ok/disconnected/ambiguous")
+    error_type: Optional[str] = Field(
+        default=None, description="disconnected=凸线不通；ambiguous=口令有歧义"
+    )
+    reason: Optional[str] = None
+    target: Optional[dict[str, Any]] = None
+    command_count: int = 0
+    total_length: Optional[float] = Field(
+        default=None, description="路线经过的板内凸线总长（格宽为 1）"
+    )
+    commands: list[dict[str, Any]] = Field(default_factory=list)
+    route: list[dict[str, Any]] = Field(default_factory=list)
+    segments: list[dict[str, Any]] = Field(default_factory=list)
+    ambiguity: Optional[dict[str, Any]] = None

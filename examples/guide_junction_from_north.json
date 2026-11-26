@@ -1,0 +1,367 @@
+{
+  "feasible": true,
+  "total_cost": 9.0,
+  "reason": null,
+  "entrance": {
+    "x": 1.5,
+    "y": 0.0
+  },
+  "must_reach": [
+    {
+      "x": 2.5,
+      "y": 1.5
+    }
+  ],
+  "reachable_points": [
+    {
+      "x": 2.5,
+      "y": 1.5
+    }
+  ],
+  "unreachable_points": [],
+  "plan": [
+    {
+      "row": 0,
+      "col": 0,
+      "panel_id": "BLANK",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "o",
+          "global_position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "is_connector": false,
+          "is_point": false
+        }
+      ],
+      "links": [],
+      "point_ids": []
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "panel_id": "VSTRAIGHT",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 0,
+          "cell_col": 1,
+          "local_id": "t",
+          "global_position": {
+            "x": 1.5,
+            "y": 0.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 1,
+          "local_id": "b",
+          "global_position": {
+            "x": 1.5,
+            "y": 1.0
+          },
+          "is_connector": true,
+          "is_point": false
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "t",
+          "b_local_id": "b"
+        }
+      ],
+      "point_ids": []
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "panel_id": "BLANK",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 0,
+          "cell_col": 2,
+          "local_id": "o",
+          "global_position": {
+            "x": 2.5,
+            "y": 0.5
+          },
+          "is_connector": false,
+          "is_point": false
+        }
+      ],
+      "links": [],
+      "point_ids": []
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "panel_id": "CAP_RIGHT",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 1,
+          "cell_col": 0,
+          "local_id": "right",
+          "global_position": {
+            "x": 1.0,
+            "y": 1.5
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 0,
+          "local_id": "p",
+          "global_position": {
+            "x": 0.5,
+            "y": 1.5
+          },
+          "is_connector": false,
+          "is_point": true
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "right",
+          "b_local_id": "p"
+        }
+      ],
+      "point_ids": [
+        "p"
+      ]
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "panel_id": "JPLUS",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 1,
+          "cell_col": 1,
+          "local_id": "N",
+          "global_position": {
+            "x": 1.5,
+            "y": 1.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 1,
+          "local_id": "S",
+          "global_position": {
+            "x": 1.5,
+            "y": 2.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 1,
+          "local_id": "W",
+          "global_position": {
+            "x": 1.0,
+            "y": 1.5
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 1,
+          "local_id": "E",
+          "global_position": {
+            "x": 2.0,
+            "y": 1.5
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 1,
+          "local_id": "j",
+          "global_position": {
+            "x": 1.5,
+            "y": 1.5
+          },
+          "is_connector": false,
+          "is_point": false
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "j",
+          "b_local_id": "N"
+        },
+        {
+          "a_local_id": "j",
+          "b_local_id": "S"
+        },
+        {
+          "a_local_id": "j",
+          "b_local_id": "W"
+        },
+        {
+          "a_local_id": "j",
+          "b_local_id": "E"
+        }
+      ],
+      "point_ids": []
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "panel_id": "CAP_LEFT",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 1,
+          "cell_col": 2,
+          "local_id": "left",
+          "global_position": {
+            "x": 2.0,
+            "y": 1.5
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 1,
+          "cell_col": 2,
+          "local_id": "p",
+          "global_position": {
+            "x": 2.5,
+            "y": 1.5
+          },
+          "is_connector": false,
+          "is_point": true
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "left",
+          "b_local_id": "p"
+        }
+      ],
+      "point_ids": [
+        "p"
+      ]
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "panel_id": "BLANK",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 2,
+          "cell_col": 0,
+          "local_id": "o",
+          "global_position": {
+            "x": 0.5,
+            "y": 2.5
+          },
+          "is_connector": false,
+          "is_point": false
+        }
+      ],
+      "links": [],
+      "point_ids": []
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "panel_id": "CAP_TOP",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 2,
+          "cell_col": 1,
+          "local_id": "top",
+          "global_position": {
+            "x": 1.5,
+            "y": 2.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 2,
+          "cell_col": 1,
+          "local_id": "p",
+          "global_position": {
+            "x": 1.5,
+            "y": 2.5
+          },
+          "is_connector": false,
+          "is_point": true
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "top",
+          "b_local_id": "p"
+        }
+      ],
+      "point_ids": [
+        "p"
+      ]
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "panel_id": "BLANK",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 2,
+          "cell_col": 2,
+          "local_id": "o",
+          "global_position": {
+            "x": 2.5,
+            "y": 2.5
+          },
+          "is_connector": false,
+          "is_point": false
+        }
+      ],
+      "links": [],
+      "point_ids": []
+    }
+  ],
+  "diagnostics": {
+    "partial_combinations_visited": 9,
+    "complete_combinations_evaluated": 1,
+    "pruned_by_cost_bound": 0,
+    "pruned_by_seam_mismatch": 0,
+    "pruned_by_outer_edge": 0,
+    "pruned_by_missing_point": 0,
+    "pruned_by_unreachable": 0
+  },
+  "target": {
+    "row": 1,
+    "col": 2,
+    "node_id": "p"
+  }
+}

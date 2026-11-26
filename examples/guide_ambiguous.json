@@ -1,0 +1,108 @@
+{
+  "feasible": true,
+  "total_cost": 1.0,
+  "reason": null,
+  "entrance": {
+    "x": 0.5,
+    "y": 0.0
+  },
+  "must_reach": [
+    {
+      "x": 0.1,
+      "y": 0.8
+    }
+  ],
+  "reachable_points": [
+    {
+      "x": 0.1,
+      "y": 0.8
+    }
+  ],
+  "unreachable_points": [],
+  "plan": [
+    {
+      "row": 0,
+      "col": 0,
+      "panel_id": "AMB",
+      "choice": "spare",
+      "price": 1.0,
+      "nodes": [
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "t",
+          "global_position": {
+            "x": 0.5,
+            "y": 0.0
+          },
+          "is_connector": true,
+          "is_point": false
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "j",
+          "global_position": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "is_connector": false,
+          "is_point": false
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "a",
+          "global_position": {
+            "x": 0.15,
+            "y": 0.6
+          },
+          "is_connector": false,
+          "is_point": false
+        },
+        {
+          "cell_row": 0,
+          "cell_col": 0,
+          "local_id": "b",
+          "global_position": {
+            "x": 0.1,
+            "y": 0.8
+          },
+          "is_connector": false,
+          "is_point": true
+        }
+      ],
+      "links": [
+        {
+          "a_local_id": "t",
+          "b_local_id": "j"
+        },
+        {
+          "a_local_id": "j",
+          "b_local_id": "a"
+        },
+        {
+          "a_local_id": "j",
+          "b_local_id": "b"
+        }
+      ],
+      "point_ids": [
+        "b"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "partial_combinations_visited": 1,
+    "complete_combinations_evaluated": 1,
+    "pruned_by_cost_bound": 0,
+    "pruned_by_seam_mismatch": 0,
+    "pruned_by_outer_edge": 0,
+    "pruned_by_missing_point": 0,
+    "pruned_by_unreachable": 0
+  },
+  "target": {
+    "row": 0,
+    "col": 0,
+    "node_id": "b"
+  }
+}
